@@ -1,0 +1,28 @@
+name: Daily Best Bet Generator
+
+on:
+  schedule:
+    - cron: '0 13 * * *'     # Runs at 8:00 AM CDT (13:00 UTC)
+  workflow_dispatch:         # Allows manual trigger
+
+jobs:
+  generate-best-bet:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4
+
+      - name: Run Best Bet Generator
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python best_bet_generator.py
