@@ -1,0 +1,9 @@
+{
+  "build": {
+    "builder": "NIXPACKS"
+  },
+  "deploy": {
+    "startCommand": "python best_bet_generator.py",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}
